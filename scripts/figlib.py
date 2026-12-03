@@ -1,9 +1,10 @@
-"""Shared pieces for the figure scripts: palette, HTML wrapper, note embedding, export."""
-import base64, subprocess, sys
+"""Shared pieces for the figure scripts: palette, HTML wrapper, note embedding, export.
+Needs the diagram-design kit (DIAGRAM_KIT) and a Python with playwright (PW_PYTHON)."""
+import base64, os, subprocess, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-KIT = Path("/home/box/agent-data/diagram-design-kit")
+KIT = Path(os.environ.get("DIAGRAM_KIT", "diagram-design-kit"))  # the diagram-design skill folder
 PAL = {
     "light": dict(paper="#F6F2EA", ink="#1B1A18", muted="#5D5A53", rule="#D2CBBC", accent="#A3123A", tint="rgba(163,18,58,0.08)"),
     "dark": dict(paper="#141311", ink="#EFEAE0", muted="#A9A398", rule="#3A3731", accent="#E2486E", tint="rgba(226,72,110,0.12)"),
@@ -45,6 +46,6 @@ def export(html_path: Path, png_path: Path, check=True):
         for s in ("self_check.py", "verify_geometry.py"):
             r = subprocess.run([sys.executable, str(KIT / "scripts" / s), str(html_path)], capture_output=True, text=True)
             print(s, "->", (r.stdout + r.stderr).strip().splitlines()[-1:] or r.returncode)
-    r = subprocess.run(["/workspace/tools-venv-pw/bin/python", str(KIT / "scripts" / "export_png.py"), str(html_path), str(png_path), "2"],
+    r = subprocess.run([os.environ.get("PW_PYTHON", sys.executable), str(KIT / "scripts" / "export_png.py"), str(html_path), str(png_path), "2"],
                        capture_output=True, text=True)
     print("export", png_path.name, r.returncode, r.stderr.strip()[-200:])
