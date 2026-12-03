@@ -1,0 +1,21 @@
+[project]
+name = "copy-lag-lab"
+version = "0.1.0"
+description = "How much of a verified Hyperliquid wallet's edge is left if you copy it late"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = ["requests", "numpy"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+copylag = "copylag.cli:main"
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -47,4 +47,5 @@ Funding, scaling-in and partial exits, trips longer than the window, order-book 
 
 ## Changes after the fact
 
-None at the time of writing. Any later change is listed below with its date and reason.
+- 2026-12-04, before any fetch: trips whose exit time plus 900 s falls after the last downloaded candle are dropped and counted, so that every delay is priced on exactly the same trips. This was missing from the text above.
+- Any later change is listed here with its date and reason.
