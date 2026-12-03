@@ -75,3 +75,14 @@ def test_cluster_ci_and_weights():
     assert w == {"a": 1.0, "b": 0.0, "c": 0.5, "d": 0.0}
     assert spearman([1, 2, 3, 4], [10, 20, 30, 40]) == 1.0
     assert ROUND_TRIP == 0.0015
+
+
+def test_committed_run_reproduces(tmp_path):
+    """The committed trips and candles give back the committed summary."""
+    from pathlib import Path
+    from copylag import pipeline
+    root = Path(__file__).resolve().parents[1]
+    s = pipeline.analyze(root, out=tmp_path)
+    want = json.loads((root / "results" / "summary.json").read_text())
+    assert s["trips_priced"] == want["trips_priced"]
+    assert abs(s["outcome_B"]["weighted"]["mean"] - want["outcome_B"]["weighted"]["mean"]) < 1e-12
