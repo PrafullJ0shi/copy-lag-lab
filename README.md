@@ -102,14 +102,13 @@ pytest -q                   # 10 tests, about 2 s
 copylag analyze             # rebuilds every result from the committed trips and candles, about 2 s
 ```
 
-Fetch fresh data (read-only, public API, about 30 minutes for 600 wallets because the API limits how fast fills can be paged):
+Fetch fresh data (read-only, public API, about 35 minutes for all 600 wallets because the API limits how fast fills can be paged; `copylag run --root ../clab-full` does the full sample):
 
 ```bash
-copylag run --limit 20      # a small run, a few minutes
-copylag run                 # the full sample in data/wallets_sample.txt
+copylag run --limit 20 --root ../clab-small   # a small run, a few minutes, written outside this repo
 ```
 
-Fresh data moves the window, so results will differ from the ones above. Delete `data/candles` and `data/cache` first, or the old candles are reused.
+A run in this folder overwrites `results/` and reuses cached candles, so give it a fresh `--root` (the folder is created if missing). Fresh data moves the window, so results will differ from the ones above.
 
 ## Output files
 
