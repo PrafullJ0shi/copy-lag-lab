@@ -1,4 +1,6 @@
 {
   "arch-delay": {"text": "wait, then price it", "seed": 7},
-  "arch-weight": {"text": "only a guide, not advice", "seed": 2}
+  "arch-weight": {"text": "only a guide, not advice", "seed": 2},
+  "curve-cost": {"text": "the 15 bps cost is bigger than any gap", "seed": 1},
+  "carry-none": {"text": "it did not carry over", "seed": 1}
 }

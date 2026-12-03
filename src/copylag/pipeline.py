@@ -142,10 +142,10 @@ def analyze(root: Path, tripfile: Path | None = None, out: Path | None = None, m
 
     with open(out / "ranking.csv", "w", newline="") as fh:
         wr = csv.writer(fh)
-        wr.writerow(["wallet", "trips", "net_60s_first_half", "weight_first_half", "net_60s_all", "weight_all", "net_60s_second_half"])
+        wr.writerow(["wallet", "trips", "net_60s_first_half", "weight_first_half", "net_60s_all", "weight_all", "net_60s_second_half", "trips_first_half", "trips_second_half"])
         for w in sorted(by_w, key=lambda x: -wt_all[x]):
             f = lambda x: "" if x is None else f"{x:.6f}"
-            wr.writerow([w, c_all[w], f(m1.get(w)), f"{wt1.get(w, 0):.4f}", f(m_all[w]), f"{wt_all[w]:.4f}", f(mean(second[w]) if second[w] else None)])
+            wr.writerow([w, c_all[w], f(m1.get(w)), f"{wt1.get(w, 0):.4f}", f(m_all[w]), f"{wt_all[w]:.4f}", f(mean(second[w]) if second[w] else None), len(first[w]), len(second[w])])
     (out / "herd_weights.json").write_text(json.dumps({
         "what": "copyability weight in (0,1], 0 = not copyable or too few trips. Ranking aid, not a claim.",
         "delay_s": 60, "min_trips": min_trips,

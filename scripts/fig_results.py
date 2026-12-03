@@ -59,17 +59,17 @@ def fig_curve(mode, notes):
 def fig_carry(mode, notes):
     """First-half against second-half net return at 60 s per wallet."""
     c = PAL[mode]
-    W, H = 560, 440
-    L, Rr, T, B = 84, 24, 32, 76
+    W, H = 560, 470
+    L, Rr, T, B = 84, 24, 32, 110
     rows = [r for r in csv.DictReader(open(R / "ranking.csv"))]
     pts = []
     for r in rows:
-        if r["net_60s_first_half"] and r["net_60s_second_half"]:
+        if int(r["trips_first_half"]) >= 5 and int(r["trips_second_half"]) >= 5:
             pts.append((float(r["net_60s_first_half"]) * BPS, float(r["net_60s_second_half"]) * BPS, float(r["weight_first_half"]) > 0, int(r["trips"])))
     xs = sorted(p[0] for p in pts); ys = sorted(p[1] for p in pts)
     q = lambda a, f: a[min(int(f * (len(a) - 1)), len(a) - 1)]
     m = max(abs(q(xs, .05)), abs(q(xs, .95)), abs(q(ys, .05)), abs(q(ys, .95)), 20)
-    m = (int(m // 50) + 1) * 50
+    m = -(-int(m) // 100) * 100
     pw, ph = W - L - Rr, H - T - B
     X = lambda v: L + pw * (v + m) / (2 * m)
     Y = lambda v: T + ph * (m - v) / (2 * m)
@@ -85,9 +85,10 @@ def fig_carry(mode, notes):
             out += 1
             continue
         o.append(f'<circle cx="{X(x):.1f}" cy="{Y(y):.1f}" r="{3.5 if w else 3}" fill="{c["accent"] if w else "none"}" stroke="{c["accent"] if w else c["muted"]}" stroke-width="1"/>')
-    o.append(axis_text(L + pw / 2, H - 20, "first half: mean net return per trip at 60 s, bps", c))
+    o.append(axis_text(L + pw / 2, H - 56, "first half: mean net return per trip at 60 s, bps", c))
     o.append(f'<text transform="translate(18 {T + ph/2:.0f}) rotate(-90)" text-anchor="middle" font-family="{SANS}" font-size="12" fill="{c["muted"]}">second half, bps</text>')
-    o.append(axis_text(L, H - 44, f"{len(pts)} wallets with 5 or more trips in each half; {out} outside the axes. Filled = weight above 0.", c, "start"))
+    o.append(axis_text(L, H - 40, f"{len(pts)} wallets with 5 or more trips in each half; {out} outside the axes.", c, "start"))
+    o.append(axis_text(L, H - 22, "Filled: weight above 0 from the first half.", c, "start"))
     for key, x, y, w in notes:
         o.append(note_img(key, mode, x, y, w))
     return wrap("carry", "Does a wallet's copyability carry into the next half", "Scatter of first-half against second-half net return at 60 seconds, one point per wallet.", W, H, "\n".join(o), mode)
