@@ -48,4 +48,5 @@ Funding, scaling-in and partial exits, trips longer than the window, order-book 
 ## Changes after the fact
 
 - 2026-12-04, before any fetch: trips whose exit time plus 900 s falls after the last downloaded candle are dropped and counted, so that every delay is priced on exactly the same trips. This was missing from the text above.
+- 2026-12-04, before any result was computed: each wallet with 2,000 or more fills in the window costs several pages of API weight, and the public budget (about 1,200 weight per minute, shared with Herd's own collector) allows about 10 such pages a minute. The full 600 would take about 3 hours. The fetch therefore runs in list order for at most 75 minutes and the study uses the wallets finished by then, the first N of `data/wallets_sample.txt` in file order. N is reported. File order is by address and does not depend on any result.
 - Any later change is listed here with its date and reason.

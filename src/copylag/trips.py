@@ -30,6 +30,7 @@ def build_trips(addr: str, fills: list[dict], perps: set[str], counts: dict) -> 
                     counts["trips_open_before_window"] = counts.get("trips_open_before_window", 0) + 1
                 else:
                     tr["exit_ms"], tr["exit_px"] = t, px
+                    tr["n_fills"] += 1
                     trips.append(live.pop(coin))
             elif tr is None:
                 continue                             # pre-window trip still going
